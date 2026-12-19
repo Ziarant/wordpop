@@ -153,6 +153,7 @@ class QuizPopup(_PopupBase):
         total: int,
         settings: Settings,
         on_submit: Callable[[int], Dict[str, object]],
+        on_mark_known: Callable[[], Dict[str, object]],
         on_next: Callable[[], None],
         on_close: Callable[[], None],
     ) -> None:
@@ -162,9 +163,11 @@ class QuizPopup(_PopupBase):
         self.index = index
         self.total = total
         self.on_submit = on_submit
+        self.on_mark_known = on_mark_known
         self.on_next = on_next
         self.on_close = on_close
         self.answered = False
+        self.marked_known = False
         self.selected_index: Optional[int] = None
         self.option_buttons: List[tk.Button] = []
         self._build()
@@ -252,11 +255,34 @@ class QuizPopup(_PopupBase):
             button.bind("<Leave>", lambda _e, b=button: self._hover(b, False))
             self.option_buttons.append(button)
 
+        self.known_btn = tk.Button(
+            options_frame,
+            text="我熟悉这个词 · 直接标为熟词（不再常规复习）",
+            command=self._mark_known,
+            font=font(9, "bold"),
+            bg=COLORS["primary_soft"],
+            fg=COLORS["primary_text"],
+            activebackground="#D2E7DF",
+            activeforeground=COLORS["primary_text"],
+            disabledforeground=COLORS["muted"],
+            relief="flat",
+            overrelief="flat",
+            bd=0,
+            highlightthickness=0,
+            padx=12,
+            pady=7,
+            cursor="hand2",
+            takefocus=True,
+        )
+        self.known_btn.pack(fill="x", pady=(4, 0))
+        self.known_btn.bind("<Enter>", lambda _e: self._hover_known(True))
+        self.known_btn.bind("<Leave>", lambda _e: self._hover_known(False))
+
         self.footer = tk.Frame(self.shell, bg=COLORS["bg"])
         self.footer.pack(fill="x", padx=26, pady=(8, 18))
         self.hint_label = tk.Label(
             self.footer,
-            text="快捷键：1–4 或 A–D 作答 · Esc 关闭",
+            text="快捷键：1–4 / A–D 作答 · K 标为熟词 · Esc 关闭",
             bg=COLORS["bg"],
             fg=COLORS["faint"],
             font=font(9),
@@ -279,6 +305,13 @@ class QuizPopup(_PopupBase):
             button.configure(background="#F0F8F4", highlightbackground=COLORS["primary"])
         else:
             button.configure(background=COLORS["card"], highlightbackground=COLORS["line"])
+
+    def _hover_known(self, entering: bool) -> None:
+        if self.answered:
+            return
+        self.known_btn.configure(
+            background="#D2E7DF" if entering else COLORS["primary_soft"]
+        )
 
     def _choose(self, index: int) -> None:
         if self.answered or self._closed:
@@ -315,9 +348,49 @@ class QuizPopup(_PopupBase):
                     disabledforeground=COLORS["faint"],
                     highlightbackground=COLORS["line_soft"],
                 )
+        self.known_btn.configure(
+            state="disabled",
+            bg=COLORS["disabled_bg"],
+            fg=COLORS["faint"],
+            disabledforeground=COLORS["faint"],
+            cursor="arrow",
+        )
 
-        panel_bg = COLORS["success_bg"] if correct else COLORS["danger_bg"]
-        panel_line = COLORS["success_line"] if correct else COLORS["danger_line"]
+        lines: List[str] = []
+        if self.entry.meaning_zh:
+            lines.append(f"中文   {self.entry.meaning_zh}")
+        if self.entry.example:
+            lines.append(f"例句   {self.entry.example}")
+        if not lines:
+            lines.append(f"释义   {self.entry.gloss}")
+        self._show_feedback(
+            title="✓  回答正确" if correct else "再记一下 · 正确答案已标出",
+            right_text=f"下次复习：{review_label(box)}",
+            tone="success" if correct else "danger",
+            lines=lines,
+        )
+
+    def _show_feedback(
+        self, *, title: str, right_text: str, tone: str, lines: List[str]
+    ) -> None:
+        if tone == "success":
+            panel_bg, panel_line, title_fg = (
+                COLORS["success_bg"],
+                COLORS["success_line"],
+                COLORS["success"],
+            )
+        elif tone == "danger":
+            panel_bg, panel_line, title_fg = (
+                COLORS["danger_bg"],
+                COLORS["danger_line"],
+                COLORS["danger"],
+            )
+        else:
+            panel_bg, panel_line, title_fg = (
+                COLORS["primary_soft"],
+                "#BFD7CE",
+                COLORS["primary_text"],
+            )
         panel = tk.Frame(
             self.shell,
             bg=panel_bg,
@@ -333,26 +406,19 @@ class QuizPopup(_PopupBase):
         top.pack(fill="x")
         tk.Label(
             top,
-            text="✓  回答正确" if correct else "再记一下 · 正确答案已标出",
+            text=title,
             bg=panel_bg,
-            fg=COLORS["success"] if correct else COLORS["danger"],
+            fg=title_fg,
             font=font(10, "bold"),
         ).pack(side="left")
         tk.Label(
             top,
-            text=f"下次复习：{review_label(box)}",
+            text=right_text,
             bg=panel_bg,
             fg=COLORS["muted"],
             font=font(9),
         ).pack(side="right")
 
-        lines: List[str] = []
-        if self.entry.meaning_zh:
-            lines.append(f"中文   {self.entry.meaning_zh}")
-        if self.entry.example:
-            lines.append(f"例句   {self.entry.example}")
-        if not lines:
-            lines.append(f"释义   {self.entry.gloss}")
         tk.Label(
             inner,
             text="\n".join(lines),
@@ -374,6 +440,44 @@ class QuizPopup(_PopupBase):
             self.next_btn.focus_set()
         except tk.TclError:
             pass
+
+    def _mark_known(self) -> None:
+        if self.answered or self._closed:
+            return
+        feedback = self.on_mark_known()
+        self.answered = True
+        self.marked_known = True
+        self.selected_index = None
+        for button in self.option_buttons:
+            button.configure(
+                state="disabled",
+                cursor="arrow",
+                bg=COLORS["disabled_bg"],
+                fg=COLORS["faint"],
+                disabledforeground=COLORS["faint"],
+                highlightbackground=COLORS["line_soft"],
+            )
+        self.known_btn.configure(
+            state="disabled",
+            text="✓  已标为熟词",
+            bg=COLORS["primary_soft"],
+            fg=COLORS["muted"],
+            disabledforeground=COLORS["muted"],
+            cursor="arrow",
+        )
+        lines: List[str] = [
+            "之后不会出现在定时弹窗里；可在 设置 → 记忆曲线 中移回学习。"
+        ]
+        if self.entry.meaning_zh:
+            lines.append(f"中文   {self.entry.meaning_zh}")
+        if self.entry.example:
+            lines.append(f"例句   {self.entry.example}")
+        self._show_feedback(
+            title="✓  已标为熟词",
+            right_text="已移出常规复习",
+            tone="primary",
+            lines=lines,
+        )
 
     def _next(self) -> None:
         if self.answered and not self._closed:
@@ -397,6 +501,8 @@ class QuizPopup(_PopupBase):
             self._choose(2)
         elif lowered in ("4", "d"):
             self._choose(3)
+        elif lowered == "k":
+            self._mark_known()
 
 
 class SummaryPopup(_PopupBase):
@@ -410,10 +516,13 @@ class SummaryPopup(_PopupBase):
         total: int,
         on_done: Callable[[], None],
         on_again: Callable[[], None],
+        known: int = 0,
     ) -> None:
         super().__init__(root, settings)
         self.correct = correct
         self.total = total
+        self.known = int(known)
+        self.graded = max(0, self.total - self.known)
         self.on_done = on_done
         self.on_again = on_again
         self._build()
@@ -424,7 +533,7 @@ class SummaryPopup(_PopupBase):
         self._make_header("本组小结")
         body = tk.Frame(self.shell, bg=COLORS["bg"])
         body.pack(fill="both", expand=True, padx=34, pady=(8, 8))
-        accuracy = (self.correct / self.total) if self.total else 0.0
+        accuracy = (self.correct / self.graded) if self.graded else 1.0
         percent = int(round(accuracy * 100))
 
         tk.Label(
@@ -443,23 +552,34 @@ class SummaryPopup(_PopupBase):
         ).pack(anchor="w", pady=(4, 14))
         score_row = tk.Frame(body, bg=COLORS["bg"])
         score_row.pack(fill="x")
+        if self.graded:
+            tk.Label(
+                score_row,
+                text=f"{self.correct}",
+                bg=COLORS["bg"],
+                fg=COLORS["primary"],
+                font=en_font(40, "bold"),
+            ).pack(side="left")
+            tk.Label(
+                score_row,
+                text=f" / {self.graded}",
+                bg=COLORS["bg"],
+                fg=COLORS["faint"],
+                font=en_font(20),
+            ).pack(side="left", anchor="s", pady=(0, 10))
+            badge_text = f"正确率 {percent}%"
+        else:
+            tk.Label(
+                score_row,
+                text="全组熟词",
+                bg=COLORS["bg"],
+                fg=COLORS["primary"],
+                font=font(27, "bold"),
+            ).pack(side="left", pady=(4, 2))
+            badge_text = "已收入熟词本"
         tk.Label(
             score_row,
-            text=f"{self.correct}",
-            bg=COLORS["bg"],
-            fg=COLORS["primary"],
-            font=en_font(40, "bold"),
-        ).pack(side="left")
-        tk.Label(
-            score_row,
-            text=f" / {self.total}",
-            bg=COLORS["bg"],
-            fg=COLORS["faint"],
-            font=en_font(20),
-        ).pack(side="left", anchor="s", pady=(0, 10))
-        tk.Label(
-            score_row,
-            text=f"正确率 {percent}%",
+            text=badge_text,
             bg=COLORS["primary_soft"],
             fg=COLORS["primary_text"],
             font=font(10, "bold"),
@@ -476,7 +596,9 @@ class SummaryPopup(_PopupBase):
                 0, 0, max(8, int(bar_width * accuracy)), 8, fill=COLORS["primary"], outline=""
             )
 
-        if percent >= 85:
+        if not self.graded:
+            message = "这一组的词你都熟悉，已全部收入熟词本，不再安排常规复习。"
+        elif percent >= 85:
             message = "很稳。这个词已经更靠近长期记忆了。"
         elif percent >= 60:
             message = "不错，答对的词会隔更久再见；错词稍后回来。"
@@ -492,14 +614,18 @@ class SummaryPopup(_PopupBase):
             justify="left",
             anchor="w",
         ).pack(fill="x")
-        wrong = self.total - self.correct
+        wrong = self.graded - self.correct
+        if not self.graded:
+            note = "之后可在 设置 → 记忆曲线 中把这些词移回学习。"
+        elif self.known > 0:
+            note = f"{self.known} 个词已标为熟词并移出常规复习。"
+        elif wrong == 0:
+            note = "下一轮会按计划时间提醒你。"
+        else:
+            note = f"{wrong} 个错词会自动回到 10 分钟后的复习队列。"
         tk.Label(
             body,
-            text=(
-                "下一轮会按计划时间提醒你。"
-                if wrong == 0
-                else f"{wrong} 个错词会自动回到 10 分钟后的复习队列。"
-            ),
+            text=note,
             bg=COLORS["bg"],
             fg=COLORS["muted"],
             font=font(9),

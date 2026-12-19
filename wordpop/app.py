@@ -13,7 +13,7 @@ from typing import Dict, List, Optional
 
 from .autostart import set_launch_at_login
 from .config import Settings, load_settings, save_settings
-from .models import WordEntry, WordPack
+from .models import TARGET_LEVELS, WordEntry, WordPack
 from .packs import (
     PackValidationError,
     delete_custom_pack_file,
@@ -48,6 +48,7 @@ class WordPopApp:
         self.all_packs: List[WordPack] = []
         self.pack_warnings: List[str] = []
         self.pool: List[WordEntry] = []
+        self.support_pool: List[WordEntry] = []
         self._reload_pool()
 
         self.popup = None
@@ -138,6 +139,9 @@ class WordPopApp:
         enabled = set(self.settings.enabled_packs)
         active = [pack for pack in self.all_packs if pack.id in enabled]
         self.pool = build_pool(active, self.settings.levels)
+        # Quiz targets come only from the chosen packs/levels, while wrong
+        # options (distractor glosses) may come from the whole loaded bank.
+        self.support_pool = build_pool(self.all_packs, TARGET_LEVELS)
 
     def start_session(self, *, force: bool = False, manual: bool = False) -> None:
         if self._closing:
@@ -168,11 +172,20 @@ class WordPopApp:
         )
         if not entries:
             self.next_popup_at = time.time() + self._idle_retry_seconds()
+            if manual:
+                parent = self.settings_window.win if self.settings_window else self.root
+                messagebox.showinfo(
+                    "WordPop",
+                    "当前词库里没有需要练习的词。\n"
+                    "可能这些词都已标为熟词；可在“设置 → 记忆曲线”中把词移回学习。",
+                    parent=parent,
+                )
             return
         self.session = {
             "entries": entries,
             "index": 0,
             "correct": 0,
+            "known": 0,
             "answered": 0,
             "total": len(entries),
         }
@@ -187,7 +200,7 @@ class WordPopApp:
         total = int(session["total"])
         entry = entries[index]  # type: ignore[index]
         try:
-            question = make_question(entry, self.pool, self.rng)
+            question = make_question(entry, self.support_pool, self.rng)
         except QuizUnavailable:
             self.session = None
             self.next_popup_at = time.time() + self._idle_retry_seconds()
@@ -200,6 +213,7 @@ class WordPopApp:
             total,
             self.settings,
             on_submit=self._on_submit,
+            on_mark_known=self._on_mark_known,
             on_next=self._advance,
             on_close=self._on_quiz_closed,
         )
@@ -236,6 +250,18 @@ class WordPopApp:
             "selected_option": question.options[selected_index],
         }
 
+    def _on_mark_known(self) -> Dict[str, object]:
+        question = self.current_question
+        session = self.session
+        if question is None or session is None:
+            return {"box": 4}
+        progress = self.storage.mark_known(question.entry.key)
+        session["answered"] = int(session["answered"]) + 1
+        session["known"] = int(session.get("known", 0)) + 1
+        if self.settings.sound_enabled:
+            self.root.after(45, lambda: self._play_sound(True))
+        return {"box": progress.box}
+
     def _advance(self) -> None:
         popup = self.popup
         if popup is None:
@@ -256,6 +282,7 @@ class WordPopApp:
         if session is None:
             return
         correct = int(session["correct"])
+        known = int(session.get("known", 0))
         total = int(session["total"])
         self.session = None
         self.current_question = None
@@ -265,6 +292,7 @@ class WordPopApp:
             self.settings,
             correct,
             total,
+            known=known,
             on_done=self._summary_done,
             on_again=self._summary_again,
         )
