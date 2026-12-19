@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "旅行补充词",
+  "description": "示例自定义词库：5 个 B1–B2 旅行场景词，演示如何用更简单的英文解释目标词。",
+  "words": [
+    {"word": "commute", "pos": "verb", "level": "B1", "gloss": "travel to and from work or school every day", "gloss_level": "A2", "meaning_zh": "通勤；上下班往返", "example": "She commutes to the office by train.", "topic": "travel"},
+    {"word": "itinerary", "pos": "noun", "level": "B2", "gloss": "a plan that shows where you will go and when on a journey", "gloss_level": "B1", "meaning_zh": "行程单；旅行计划", "example": "Our itinerary includes three days in Kyoto.", "topic": "travel"},
+    {"word": "souvenir", "pos": "noun", "level": "B1", "gloss": "something you buy or keep to remember a place or trip", "gloss_level": "A2", "meaning_zh": "纪念品", "example": "I bought a small souvenir for my sister.", "topic": "shopping"},
+    {"word": "reservation", "pos": "noun", "level": "B1", "gloss": "an arrangement to keep a room, seat, or table for you to use later", "gloss_level": "A2", "meaning_zh": "预订；预约", "example": "We made a reservation for six o'clock.", "topic": "booking"},
+    {"word": "destination", "pos": "noun", "level": "B2", "gloss": "the place that someone or something is going to", "gloss_level": "B1", "meaning_zh": "目的地；终点", "example": "The island is a popular holiday destination.", "topic": "travel"}
+  ]
+}
