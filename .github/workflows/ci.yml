@@ -16,8 +16,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ["3.9", "3.12"]
+        include:
+          # Python 3.9 is no longer installed by setup-python on the newest
+          # Ubuntu runner, so keep that job on the supported 22.04 image.
+          - os: ubuntu-22.04
+            python: "3.9"
+          - os: ubuntu-latest
+            python: "3.12"
+          - os: windows-latest
+            python: "3.9"
+          - os: windows-latest
+            python: "3.12"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,4 +44,3 @@ jobs:
 
       - name: Public-release audit
         run: python scripts/audit_public.py
-

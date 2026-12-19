@@ -225,7 +225,7 @@ py -3 -m compileall -q wordpop run_wordpop.py scripts
 py -3 scripts/audit_public.py --history
 ```
 
-GitHub Actions 的 [CI 工作流](.github/workflows/ci.yml) 会在 Ubuntu / Windows 与 Python 3.9 / 3.12 上运行测试；[发布工作流](.github/workflows/release.yml) 在推送 `v*` 标签时运行测试并构建 Windows 发布资产。
+GitHub Actions 的 [CI 工作流](.github/workflows/ci.yml) 会在 Ubuntu（3.9 使用 22.04）/ Windows 与 Python 3.9 / 3.12 上运行测试；[发布工作流](.github/workflows/release.yml) 在推送 `v*` 标签时运行测试并构建 Windows 发布资产。
 
 ### 构建 Windows 可执行文件
 

@@ -313,7 +313,7 @@ flowchart LR
 | 发布安全 | `tests/test_audit_public.py` | 审计脚本自身对令牌、邮箱、路径、私有 IP、动态敏感词与禁止文件名的识别 |
 | 真实产物 | 人工/截图 | 真实 Tk 窗口截图、PyInstaller 单文件 EXE 启动验证、公开仓库页面与 Release 核验 |
 
-当前共 50 项 `unittest`，其中 Windows UI 冒烟测试在其他平台跳过。CI 同时运行 Ubuntu / Windows 与 Python 3.9 / 3.12。截图由 `scripts/capture_screenshots.py` 在 Windows 上从真实窗口生成；发布 EXE 由 `.github/workflows/release.yml` 在 `v*` 标签上构建。
+当前共 50 项 `unittest`，其中 Windows UI 冒烟测试在其他平台跳过。CI 同时运行 Ubuntu（Python 3.9 使用 22.04 镜像）/ Windows 与 Python 3.9 / 3.12。截图由 `scripts/capture_screenshots.py` 在 Windows 上从真实窗口生成；发布 EXE 由 `.github/workflows/release.yml` 在 `v*` 标签上构建。
 
 ### 关于托盘验证
 
