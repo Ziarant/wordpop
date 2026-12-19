@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Build outputs (released as assets, never committed)
+build/
+dist/
+*.spec
+
+# Local WordPop data
+data/
+progress.db
+progress.db-*
+*.sqlite
+*.sqlite3
+settings.json
+*.tmp
+
+# Local secrets and private configuration
+.env
+.env.*
+!.env.example
+.sanitize-denylist
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+*.log
+
+# Editors and OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+

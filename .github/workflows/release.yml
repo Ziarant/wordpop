@@ -1,0 +1,50 @@
+name: Windows Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build-only dependencies
+        run: python -m pip install pyinstaller==6.22.3 pillow
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Public-release audit
+        run: python scripts/audit_public.py --history
+
+      - name: Build single-file EXE
+        run: python scripts/build_exe.py
+
+      - name: Publish or update GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $repo = "${{ github.repository }}"
+          $notes = "WordPop $tag — 用更简单的英文，解释更值得记的英文。`n`n- Windows 10/11 x64 单文件，免安装，无需 Python。`n- 未做代码签名，首次运行可能出现 SmartScreen 提示；请核对同页 SHA256。`n- 校验：Get-FileHash .\\WordPop.exe -Algorithm SHA256"
+          gh release view $tag --repo $repo *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag dist/WordPop.exe dist/WordPop.exe.sha256 --repo $repo --title "WordPop $tag" --notes $notes
+          } else {
+            gh release upload $tag dist/WordPop.exe dist/WordPop.exe.sha256 --repo $repo --clobber
+          }
+

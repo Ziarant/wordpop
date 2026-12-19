@@ -1,0 +1,7 @@
+# Copy this file to `.sanitize-denylist` (ignored by Git) if you need extra
+# project-specific terms that must never be published.
+#
+# One literal term per line. Lines beginning with `#` are ignored.
+# Example:
+# old-internal-project-name
+# an-old-username
