@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "business",
+  "name": "商务职场",
+  "category": "domain",
+  "description": "邮件、会议、项目与职场沟通词汇；B1–C1，可用于商务英语阅读与日常办公表达。",
+  "words": [
+    {"word": "client", "pos": "noun", "level": "B1", "gloss": "a person or company that pays for services from a professional or business", "gloss_level": "A2", "meaning_zh": "客户；委托人", "example": "We met the client to discuss the new design.", "topic": "customers"},
+    {"word": "workplace", "pos": "noun", "level": "B1", "gloss": "the office, factory, or other place where people do their jobs", "gloss_level": "A2", "meaning_zh": "工作场所；职场", "example": "Good communication makes the workplace more pleasant.", "topic": "work"},
+    {"word": "agenda", "pos": "noun", "level": "B2", "gloss": "a list of things to discuss at a meeting, or a set of aims to achieve", "gloss_level": "B1", "meaning_zh": "议程；待办事项", "example": "The first item on the agenda is the new budget.", "topic": "meetings"},
+    {"word": "invoice", "pos": "noun", "level": "B2", "gloss": "a paper or electronic document that lists goods or services and asks for payment", "gloss_level": "B1", "meaning_zh": "发票；账单", "example": "Please send the invoice to our finance team.", "topic": "billing"},
+    {"word": "revenue", "pos": "noun", "level": "C1", "gloss": "the money that a company receives from selling goods or services during a period", "gloss_level": "B2", "meaning_zh": "收入；营业额；税收", "example": "Online sales now provide most of the company's revenue.", "topic": "finance"},
+    {"word": "negotiate", "pos": "verb", "level": "B2", "gloss": "talk with someone in order to reach an agreement, especially about money or conditions", "gloss_level": "B1", "meaning_zh": "谈判；协商；商定", "example": "They negotiated a better price with the supplier.", "topic": "negotiation"},
+    {"word": "supervise", "pos": "verb", "level": "B2", "gloss": "watch over people or work to make sure that things are done correctly", "gloss_level": "B1", "meaning_zh": "监督；管理；指导", "example": "She supervises a team of six designers.", "topic": "management"},
+    {"word": "launch", "pos": "verb", "level": "B2", "gloss": "start a new product, service, or activity, or send something into the market", "gloss_level": "B1", "meaning_zh": "推出；发起；发射", "example": "The company plans to launch its new app in July.", "topic": "marketing"},
+    {"word": "implement", "pos": "verb", "level": "C1", "gloss": "put a plan, decision, or system into action", "gloss_level": "B2", "meaning_zh": "实施；执行；落实", "example": "The team will implement the new policy next month.", "topic": "execution"},
+    {"word": "outsource", "pos": "verb", "level": "C1", "gloss": "pay another company or person to do work that was previously done inside your organization", "gloss_level": "B2", "meaning_zh": "外包", "example": "Many firms outsource their customer service to other companies.", "topic": "operations"},
+    {"word": "reliable", "pos": "adjective", "level": "B1", "gloss": "able to be trusted to do what is expected or to work well", "gloss_level": "A2", "meaning_zh": "可靠的；值得信赖的", "example": "We need a reliable supplier who delivers on time.", "topic": "trust"},
+    {"word": "productive", "pos": "adjective", "level": "B1", "gloss": "getting a lot of useful work or results done", "gloss_level": "A2", "meaning_zh": "高效的；富有成效的；多产的", "example": "The morning meeting was short and productive.", "topic": "performance"},
+    {"word": "profitable", "pos": "adjective", "level": "B2", "gloss": "producing more money than it costs to run", "gloss_level": "B1", "meaning_zh": "盈利的；有利可图的", "example": "The small shop became profitable in its second year.", "topic": "finance"},
+    {"word": "competitive", "pos": "adjective", "level": "B2", "gloss": "offering prices as good as or better than others, or wanting to be more successful than others", "gloss_level": "B1", "meaning_zh": "有竞争力的；竞争激烈的", "example": "The company offers competitive salaries to new graduates.", "topic": "competition"},
+    {"word": "urgent", "pos": "adjective", "level": "B2", "gloss": "needing to be dealt with immediately because it is very important", "gloss_level": "B1", "meaning_zh": "紧急的；急迫的", "example": "The manager called an urgent meeting.", "topic": "time"},
+    {"word": "corporate", "pos": "adjective", "level": "B2", "gloss": "relating to a large company or group of companies", "gloss_level": "B1", "meaning_zh": "公司的；企业的；法人的", "example": "The training program is designed for corporate clients.", "topic": "business"},
+    {"word": "quarterly", "pos": "adverb", "level": "B2", "gloss": "once every three months", "gloss_level": "B1", "meaning_zh": "每季度一次；按季度", "example": "The report is published quarterly.", "topic": "frequency"},
+    {"word": "promptly", "pos": "adverb", "level": "C1", "gloss": "quickly and without delay", "gloss_level": "B2", "meaning_zh": "迅速地；及时地", "example": "The staff replied promptly to every question.", "topic": "speed"},
+    {"word": "jointly", "pos": "adverb", "level": "C1", "gloss": "together with another person or group", "gloss_level": "B2", "meaning_zh": "共同地；联合地", "example": "The two companies jointly developed the software.", "topic": "cooperation"},
+    {"word": "effectively", "pos": "adverb", "level": "C1", "gloss": "in a way that produces the result you want", "gloss_level": "B2", "meaning_zh": "有效地；实际上", "example": "The team worked effectively despite the tight schedule.", "topic": "results"}
+  ]
+}

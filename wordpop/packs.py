@@ -12,6 +12,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .config import Settings
 from .models import (
+    BUILTIN_PACK_IDS,
+    PACK_CATEGORIES,
     PackValidationError,
     WordEntry,
     WordPack,
@@ -22,7 +24,7 @@ from .paths import custom_packs_dir
 
 
 SCHEMA_VERSION = 1
-BUILTIN_IDS = ("core", "campus", "advanced")
+BUILTIN_IDS = BUILTIN_PACK_IDS
 _PACK_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{2,63}$")
 CSV_COLUMNS = (
     "word",
@@ -84,8 +86,15 @@ def _pack_from_mapping(
         if not pack_id:
             raise PackValidationError("内置词库缺少 id")
         resolved_id = _normalize_pack_id(pack_id)
+        category = clean_text(raw.get("category")).lower() or "general"
+        if category not in ("general", "exam", "domain"):
+            raise PackValidationError("内置词库 category 只能是 general / exam / domain")
     else:
         resolved_id = _normalize_pack_id(pack_id or raw.get("id") or "custom-pack")
+        # User-imported packs are always grouped as custom in the settings UI.
+        category = "custom"
+    if category not in PACK_CATEGORIES:
+        raise PackValidationError("未知的词库分类")
     words = _parse_entries(raw.get("words"), resolved_id, name)
     # Every entry already carries pack metadata; rebuild once after naming.
     named_words = [
@@ -98,6 +107,7 @@ def _pack_from_mapping(
         description=description,
         words=named_words,
         builtin=builtin,
+        category=category,
     )
 
 
@@ -107,6 +117,7 @@ def pack_to_mapping(pack: WordPack) -> Dict[str, Any]:
         "id": pack.id,
         "name": pack.name,
         "description": pack.description,
+        "category": pack.category,
         "words": [entry.to_dict() for entry in pack.words],
     }
 
@@ -271,4 +282,3 @@ def delete_custom_pack_file(filename: str) -> bool:
         target.unlink()
         return True
     return False
-

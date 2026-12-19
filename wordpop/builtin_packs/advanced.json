@@ -2,6 +2,7 @@
   "schema_version": 1,
   "id": "advanced",
   "name": "高阶表达",
+  "category": "general",
   "description": "B2–C2 进阶词汇，面向深度阅读、写作与学术表达；每个释义仍比目标词至少低一个等级。",
   "words": [
     {"word": "obstacle", "pos": "noun", "level": "B2", "gloss": "something that makes it difficult for you to do or reach something", "gloss_level": "B1", "meaning_zh": "障碍；阻碍", "example": "Lack of money is a major obstacle to the project.", "topic": "difficulty"},

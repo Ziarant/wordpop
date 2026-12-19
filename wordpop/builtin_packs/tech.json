@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "tech",
+  "name": "科技互联网",
+  "category": "domain",
+  "description": "软件、数据、人工智能与互联网产品词汇；B2–C1，适合阅读科技新闻与产品文档。",
+  "words": [
+    {"word": "algorithm", "pos": "noun", "level": "B2", "gloss": "a set of steps or rules that a computer follows to solve a problem", "gloss_level": "B1", "meaning_zh": "算法", "example": "The app uses an algorithm to suggest songs you may like.", "topic": "computing"},
+    {"word": "database", "pos": "noun", "level": "B2", "gloss": "a large amount of information stored in a computer system in an organized way", "gloss_level": "B1", "meaning_zh": "数据库", "example": "Customer records are kept in a secure database.", "topic": "data"},
+    {"word": "interface", "pos": "noun", "level": "B2", "gloss": "the screen or controls that let you communicate with a computer program, or a point where two systems meet", "gloss_level": "B1", "meaning_zh": "界面；接口；交界面", "example": "The new interface is easier for beginners to use.", "topic": "design"},
+    {"word": "bandwidth", "pos": "noun", "level": "C1", "gloss": "the amount of data that can be sent through a network at one time", "gloss_level": "B2", "meaning_zh": "带宽", "example": "Video calls use a lot of bandwidth.", "topic": "networks"},
+    {"word": "automation", "pos": "noun", "level": "C1", "gloss": "the use of machines and computers to do work instead of people", "gloss_level": "B2", "meaning_zh": "自动化", "example": "Automation has changed the way factories operate.", "topic": "industry"},
+    {"word": "browse", "pos": "verb", "level": "B2", "gloss": "look at information on a website or in a store without a fixed purpose", "gloss_level": "B1", "meaning_zh": "浏览；随便翻阅", "example": "She browsed the online shop for a new laptop.", "topic": "internet"},
+    {"word": "simulate", "pos": "verb", "level": "B2", "gloss": "create a model or situation that behaves like the real thing, especially for study or testing", "gloss_level": "B1", "meaning_zh": "模拟；仿真", "example": "The software can simulate how traffic will move through the city.", "topic": "modelling"},
+    {"word": "deploy", "pos": "verb", "level": "C1", "gloss": "make software or equipment ready and start using it, or move people into position for a task", "gloss_level": "B2", "meaning_zh": "部署；调度；配置", "example": "The team will deploy the update on Friday night.", "topic": "software"},
+    {"word": "encrypt", "pos": "verb", "level": "C1", "gloss": "change information into a special code so that only certain people can read it", "gloss_level": "B2", "meaning_zh": "加密", "example": "The service encrypts messages before sending them.", "topic": "security"},
+    {"word": "optimize", "pos": "verb", "level": "C1", "gloss": "change something so that it works as well or as effectively as possible", "gloss_level": "B2", "meaning_zh": "优化；使最优化", "example": "Engineers optimized the app to use less battery power.", "topic": "performance"},
+    {"word": "digital", "pos": "adjective", "level": "B2", "gloss": "using or relating to computer technology and electronic information", "gloss_level": "B1", "meaning_zh": "数字的；数码的", "example": "Most students prefer digital textbooks.", "topic": "technology"},
+    {"word": "automated", "pos": "adjective", "level": "B2", "gloss": "done by machines or computers rather than by people", "gloss_level": "B1", "meaning_zh": "自动化的", "example": "The factory uses an automated system to check every product.", "topic": "industry"},
+    {"word": "portable", "pos": "adjective", "level": "B2", "gloss": "light and easy to carry, or able to be used on different computers or devices", "gloss_level": "B1", "meaning_zh": "便携的；可移植的", "example": "The device is small and portable enough to fit in a pocket.", "topic": "portability"},
+    {"word": "virtual", "pos": "adjective", "level": "B2", "gloss": "created or carried out by computer software rather than existing in the physical world", "gloss_level": "B1", "meaning_zh": "虚拟的；事实上的", "example": "Students joined the class through a virtual classroom.", "topic": "virtual"},
+    {"word": "compatible", "pos": "adjective", "level": "C1", "gloss": "able to work or exist together with another system, device, or idea", "gloss_level": "B2", "meaning_zh": "兼容的；相容的", "example": "This software is compatible with both Windows and macOS.", "topic": "compatibility"},
+    {"word": "scalable", "pos": "adjective", "level": "C1", "gloss": "able to grow larger or handle more work without becoming too difficult to manage", "gloss_level": "B2", "meaning_zh": "可扩展的；可伸缩的", "example": "The company needs a scalable system that can serve millions of users.", "topic": "growth"},
+    {"word": "digitally", "pos": "adverb", "level": "B2", "gloss": "using computers or electronic signals", "gloss_level": "B1", "meaning_zh": "数字化地；以数字方式", "example": "The old photos were stored digitally.", "topic": "format"},
+    {"word": "automatically", "pos": "adverb", "level": "C1", "gloss": "without a person needing to do it or control it; by itself", "gloss_level": "B2", "meaning_zh": "自动地；无意识地", "example": "The program automatically saves your changes.", "topic": "automatic"},
+    {"word": "seamlessly", "pos": "adverb", "level": "C1", "gloss": "in a way that works smoothly and without obvious interruptions or problems", "gloss_level": "B2", "meaning_zh": "无缝地；顺畅地", "example": "The app connects seamlessly to the cloud service.", "topic": "smoothness"},
+    {"word": "remotely", "pos": "adverb", "level": "C1", "gloss": "from a distance, especially by using a computer or network connection", "gloss_level": "B2", "meaning_zh": "远程地；遥远地", "example": "Engineers can monitor the machines remotely.", "topic": "location"}
+  ]
+}

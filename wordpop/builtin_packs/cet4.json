@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "cet4",
+  "name": "四级核心 CET-4",
+  "category": "exam",
+  "description": "大学英语四级常见词：校园、社会与日常阅读高频；B1–B2，释义全部使用更简单的英文。",
+  "words": [
+    {"word": "campus", "pos": "noun", "level": "B1", "gloss": "the land and buildings of a school, college, or university", "gloss_level": "A2", "meaning_zh": "校园；大学校区", "example": "There is a new sports centre on campus.", "topic": "education"},
+    {"word": "volunteer", "pos": "noun", "level": "B1", "gloss": "a person who chooses to help without being paid", "gloss_level": "A2", "meaning_zh": "志愿者", "example": "Each volunteer received a warm welcome.", "topic": "community"},
+    {"word": "ceremony", "pos": "noun", "level": "B1", "gloss": "a special public event for an important day or person", "gloss_level": "A2", "meaning_zh": "典礼；仪式", "example": "The opening ceremony began at nine.", "topic": "events"},
+    {"word": "resource", "pos": "noun", "level": "B2", "gloss": "something such as money, time, or materials that you can use to do something", "gloss_level": "B1", "meaning_zh": "资源；资料；财力", "example": "Water is an important resource in dry areas.", "topic": "supply"},
+    {"word": "survey", "pos": "noun", "level": "B2", "gloss": "a set of questions asked to find out what people think or do", "gloss_level": "B1", "meaning_zh": "调查；民意调查", "example": "The survey shows that most students read on phones.", "topic": "research"},
+    {"word": "attend", "pos": "verb", "level": "B1", "gloss": "go to an event, class, or place", "gloss_level": "A2", "meaning_zh": "出席；参加；上学", "example": "All first-year students must attend the meeting.", "topic": "education"},
+    {"word": "contact", "pos": "verb", "level": "B1", "gloss": "write to or speak with someone, for example by phone or email", "gloss_level": "A2", "meaning_zh": "联系；联络", "example": "Please contact the office if you need help.", "topic": "communication"},
+    {"word": "donate", "pos": "verb", "level": "B2", "gloss": "give money, goods, or blood to help a person or group", "gloss_level": "B1", "meaning_zh": "捐赠；捐献", "example": "Local people donated books to the village school.", "topic": "community"},
+    {"word": "establish", "pos": "verb", "level": "B2", "gloss": "start something that will continue for a long time, or make something firm", "gloss_level": "B1", "meaning_zh": "建立；创立；确立", "example": "The club was established more than twenty years ago.", "topic": "organization"},
+    {"word": "investigate", "pos": "verb", "level": "B2", "gloss": "try to find out the facts about something that happened", "gloss_level": "B1", "meaning_zh": "调查；侦查；研究", "example": "Police are investigating the cause of the fire.", "topic": "research"},
+    {"word": "available", "pos": "adjective", "level": "B1", "gloss": "able to be used, bought, or reached easily", "gloss_level": "A2", "meaning_zh": "可获得的；可用的；有空的", "example": "Tickets are available at the school gate.", "topic": "availability"},
+    {"word": "convenient", "pos": "adjective", "level": "B1", "gloss": "easy to use and saving time or effort", "gloss_level": "A2", "meaning_zh": "方便的；便利的", "example": "The new bus line is very convenient for students.", "topic": "convenience"},
+    {"word": "willing", "pos": "adjective", "level": "B1", "gloss": "happy to do something because you want to help or try", "gloss_level": "A2", "meaning_zh": "愿意的；乐意的", "example": "She is always willing to help new classmates.", "topic": "attitude"},
+    {"word": "essential", "pos": "adjective", "level": "B2", "gloss": "completely necessary because you cannot succeed or continue without it", "gloss_level": "B1", "meaning_zh": "必要的；必不可少的；本质的", "example": "Sleep is essential for good health.", "topic": "importance"},
+    {"word": "optional", "pos": "adjective", "level": "B2", "gloss": "not forced; you can choose whether to do or have it", "gloss_level": "B1", "meaning_zh": "可选择的；非必修的", "example": "The trip is optional, but most students plan to go.", "topic": "choice"},
+    {"word": "practical", "pos": "adjective", "level": "B2", "gloss": "useful and suitable for real situations rather than only ideas", "gloss_level": "B1", "meaning_zh": "实用的；实际的", "example": "The course gives students practical skills for work.", "topic": "usefulness"},
+    {"word": "especially", "pos": "adverb", "level": "B1", "gloss": "more than usual, or more than other people or things", "gloss_level": "A2", "meaning_zh": "尤其；特别", "example": "I love fruit, especially apples.", "topic": "degree"},
+    {"word": "recently", "pos": "adverb", "level": "B1", "gloss": "not long ago; a short time before now", "gloss_level": "A2", "meaning_zh": "最近；近来", "example": "She has recently moved to a new city.", "topic": "time"},
+    {"word": "regularly", "pos": "adverb", "level": "B1", "gloss": "often and at equal periods of time", "gloss_level": "A2", "meaning_zh": "定期地；有规律地", "example": "He exercises regularly to stay healthy.", "topic": "frequency"},
+    {"word": "abroad", "pos": "adverb", "level": "B1", "gloss": "in or to a foreign country", "gloss_level": "A2", "meaning_zh": "在国外；到国外", "example": "She plans to study abroad next year.", "topic": "travel"}
+  ]
+}

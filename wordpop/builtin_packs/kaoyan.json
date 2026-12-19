@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "kaoyan",
+  "name": "考研英语",
+  "category": "exam",
+  "description": "考研英语阅读与写作常见词：学术议论、逻辑关系与作者态度；B2–C2，释义更通俗。",
+  "words": [
+    {"word": "assumption", "pos": "noun", "level": "B2", "gloss": "something that you accept as true without having proof", "gloss_level": "B1", "meaning_zh": "假设；假定；承担", "example": "The argument rests on a false assumption.", "topic": "thinking"},
+    {"word": "mechanism", "pos": "noun", "level": "C1", "gloss": "a system of parts that work together, or a way in which something happens", "gloss_level": "B2", "meaning_zh": "机制；机件；方法", "example": "The study explains the mechanism behind memory loss.", "topic": "systems"},
+    {"word": "prevalence", "pos": "noun", "level": "C2", "gloss": "the fact of being very common or widespread in a place or group", "gloss_level": "C1", "meaning_zh": "普遍；流行；患病率", "example": "Researchers were surprised by the prevalence of sleep problems among teenagers.", "topic": "statistics"},
+    {"word": "rationale", "pos": "noun", "level": "C1", "gloss": "the set of reasons that explains why a decision or belief exists", "gloss_level": "B2", "meaning_zh": "基本原理；根本原因；理由", "example": "The report questions the rationale behind the new rule.", "topic": "reasoning"},
+    {"word": "framework", "pos": "noun", "level": "C1", "gloss": "a set of ideas or rules used to plan or understand something", "gloss_level": "B2", "meaning_zh": "框架；体系；结构", "example": "The theory provides a useful framework for comparing the two systems.", "topic": "structure"},
+    {"word": "derive", "pos": "verb", "level": "B2", "gloss": "come from something, or get something from a particular place or thing", "gloss_level": "B1", "meaning_zh": "源自；获得；推导", "example": "Many English words derive from Latin.", "topic": "origin"},
+    {"word": "acknowledge", "pos": "verb", "level": "C1", "gloss": "accept or admit that something is true or exists", "gloss_level": "B2", "meaning_zh": "承认；确认；致谢", "example": "The author acknowledges that her study has limitations.", "topic": "communication"},
+    {"word": "exert", "pos": "verb", "level": "C2", "gloss": "use power, influence, or effort to make something happen", "gloss_level": "C1", "meaning_zh": "施加；运用；尽力", "example": "Parents can exert a strong influence on a child's reading habits.", "topic": "influence"},
+    {"word": "perceive", "pos": "verb", "level": "C1", "gloss": "notice, see, or understand something in a particular way", "gloss_level": "B2", "meaning_zh": "察觉；认为；理解", "example": "People perceive risk differently depending on how it is described.", "topic": "perception"},
+    {"word": "speculate", "pos": "verb", "level": "C1", "gloss": "guess about the possible causes or effects of something without knowing all the facts", "gloss_level": "B2", "meaning_zh": "推测；猜测；投机", "example": "Historians can only speculate about why the city was abandoned.", "topic": "thinking"},
+    {"word": "implicit", "pos": "adjective", "level": "B2", "gloss": "suggested or understood without being said or shown directly", "gloss_level": "B1", "meaning_zh": "含蓄的；隐含的；无疑的", "example": "There is an implicit warning in the report.", "topic": "meaning"},
+    {"word": "empirical", "pos": "adjective", "level": "C2", "gloss": "based on tests, experience, or watching real events rather than only ideas", "gloss_level": "B2", "meaning_zh": "实证的；以经验为依据的", "example": "The claim needs stronger empirical evidence.", "topic": "research"},
+    {"word": "prevailing", "pos": "adjective", "level": "C2", "gloss": "existing or most common in a particular place or at a particular time", "gloss_level": "C1", "meaning_zh": "盛行的；占主导地位的", "example": "The prevailing view among economists has begun to change.", "topic": "dominance"},
+    {"word": "subjective", "pos": "adjective", "level": "C1", "gloss": "based on personal feelings, tastes, or opinions rather than outside facts", "gloss_level": "B2", "meaning_zh": "主观的", "example": "Judgments about art are often subjective.", "topic": "opinion"},
+    {"word": "underlying", "pos": "adjective", "level": "C1", "gloss": "existing as the basic or hidden cause of something", "gloss_level": "B2", "meaning_zh": "潜在的；根本的；表面之下的", "example": "The report tries to identify the underlying causes of poverty.", "topic": "cause"},
+    {"word": "viable", "pos": "adjective", "level": "C1", "gloss": "able to work successfully or continue to exist", "gloss_level": "B2", "meaning_zh": "可行的；能生存的", "example": "Solar power is now a viable option for many homes.", "topic": "possibility"},
+    {"word": "arguably", "pos": "adverb", "level": "B2", "gloss": "used to say that there are good reasons for believing something is true", "gloss_level": "B1", "meaning_zh": "可以说；有理由认为", "example": "Arguably, this is the most important study in the field.", "topic": "argument"},
+    {"word": "fundamentally", "pos": "adverb", "level": "B2", "gloss": "in a very basic and important way", "gloss_level": "B1", "meaning_zh": "根本上；基本上", "example": "The two approaches are fundamentally different.", "topic": "basis"},
+    {"word": "sharply", "pos": "adverb", "level": "C1", "gloss": "in a sudden and strong way, or in a way that is easy to notice", "gloss_level": "B2", "meaning_zh": "急剧地；尖锐地；鲜明地", "example": "Public opinion changed sharply after the report was published.", "topic": "change"},
+    {"word": "predominantly", "pos": "adverb", "level": "C1", "gloss": "mainly; mostly", "gloss_level": "B2", "meaning_zh": "主要地；占优势地", "example": "The students in the program are predominantly from rural areas.", "topic": "dominance"}
+  ]
+}

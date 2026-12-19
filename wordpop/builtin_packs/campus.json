@@ -2,6 +2,7 @@
   "schema_version": 1,
   "id": "campus",
   "name": "校园进阶",
+  "category": "general",
   "description": "B1–B2 学术与校园场景词汇，强化阅读理解和书面表达；释义保持更简单的英文。",
   "words": [
     {"word": "assignment", "pos": "noun", "level": "B1", "gloss": "a piece of work that a teacher gives you to do", "gloss_level": "A2", "meaning_zh": "作业；任务", "example": "The assignment is to write a short report.", "topic": "school"},

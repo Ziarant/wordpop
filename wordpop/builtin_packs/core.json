@@ -2,6 +2,7 @@
   "schema_version": 1,
   "id": "core",
   "name": "核心高频",
+  "category": "general",
   "description": "A2–B1 高频基础词，覆盖生活、校园与日常交流；释义只使用更简单的 A1–A2 英文。",
   "words": [
     {"word": "library", "pos": "noun", "level": "A2", "gloss": "a place where you can read or borrow books", "gloss_level": "A1", "meaning_zh": "图书馆；藏书室", "example": "She studies in the library after class.", "topic": "places"},

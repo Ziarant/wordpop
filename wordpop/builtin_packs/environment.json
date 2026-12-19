@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "environment",
+  "name": "环境与能源",
+  "category": "domain",
+  "description": "气候、生态、能源与可持续发展词汇；B2–C1，适合环境类英文阅读与议题讨论。",
+  "words": [
+    {"word": "habitat", "pos": "noun", "level": "B2", "gloss": "the natural home of a plant or animal", "gloss_level": "B1", "meaning_zh": "栖息地；生境", "example": "The wetland provides a home for many rare birds and animals.", "topic": "wildlife"},
+    {"word": "drought", "pos": "noun", "level": "B2", "gloss": "a long period of dry weather when there is not enough water", "gloss_level": "B1", "meaning_zh": "干旱；旱灾", "example": "The long drought damaged crops across the region.", "topic": "weather"},
+    {"word": "emission", "pos": "noun", "level": "C1", "gloss": "gas, heat, or light that is sent out into the air, or the act of sending it out", "gloss_level": "B2", "meaning_zh": "排放；排放物；散发", "example": "The new rules aim to cut carbon emissions from factories.", "topic": "pollution"},
+    {"word": "ecosystem", "pos": "noun", "level": "C1", "gloss": "all the living things in an area and the way they depend on each other and their surroundings", "gloss_level": "B2", "meaning_zh": "生态系统", "example": "Cleaning the river helped the whole ecosystem recover.", "topic": "ecology"},
+    {"word": "deforestation", "pos": "noun", "level": "C1", "gloss": "the cutting down or burning of most of the trees in a large area", "gloss_level": "B2", "meaning_zh": "森林砍伐；毁林", "example": "Deforestation threatens both wildlife and the climate.", "topic": "forestry"},
+    {"word": "recycle", "pos": "verb", "level": "B2", "gloss": "treat used materials so that they can be used again", "gloss_level": "B1", "meaning_zh": "回收利用；再循环", "example": "The city recycles more than half of its household waste.", "topic": "waste"},
+    {"word": "preserve", "pos": "verb", "level": "B2", "gloss": "keep something in its original state or in good condition so that it is not lost or damaged", "gloss_level": "B1", "meaning_zh": "保护；保存；维护", "example": "The national park was created to preserve the forest.", "topic": "heritage"},
+    {"word": "conserve", "pos": "verb", "level": "C1", "gloss": "protect something from harm or waste, or use it carefully so that it lasts", "gloss_level": "B2", "meaning_zh": "保护；节约；保存", "example": "We can conserve water by taking shorter showers.", "topic": "conservation"},
+    {"word": "emit", "pos": "verb", "level": "C1", "gloss": "send out gas, heat, light, or sound into the air", "gloss_level": "B2", "meaning_zh": "排放；散发；发出", "example": "Older factories still emit large amounts of carbon dioxide.", "topic": "pollution"},
+    {"word": "erode", "pos": "verb", "level": "C1", "gloss": "slowly damage or remove the surface of land or rock by wind, rain, or water", "gloss_level": "B2", "meaning_zh": "侵蚀；腐蚀；削弱", "example": "Heavy rain has eroded the hillside over many years.", "topic": "land"},
+    {"word": "renewable", "pos": "adjective", "level": "B2", "gloss": "able to be replaced naturally or produced again, especially of energy from the sun or wind", "gloss_level": "B1", "meaning_zh": "可再生的；可续期的", "example": "The island now gets most of its electricity from renewable sources.", "topic": "energy"},
+    {"word": "endangered", "pos": "adjective", "level": "B2", "gloss": "at risk of disappearing completely because very few remain", "gloss_level": "B1", "meaning_zh": "濒危的；有灭绝危险的", "example": "The panda is no longer classified as endangered, but it still needs protection.", "topic": "wildlife"},
+    {"word": "dense", "pos": "adjective", "level": "B2", "gloss": "with a lot of things or people close together; thick and difficult to see through", "gloss_level": "B1", "meaning_zh": "密集的；稠密的；浓厚的", "example": "The bird lives in the dense forest.", "topic": "density"},
+    {"word": "toxic", "pos": "adjective", "level": "C1", "gloss": "poisonous and likely to cause harm or death", "gloss_level": "B2", "meaning_zh": "有毒的；有害的", "example": "The factory released toxic chemicals into the river.", "topic": "health"},
+    {"word": "scarce", "pos": "adjective", "level": "C1", "gloss": "not available in large enough amounts, or difficult to find", "gloss_level": "B2", "meaning_zh": "稀缺的；不足的", "example": "Fresh water becomes scarce in many regions during summer.", "topic": "scarcity"},
+    {"word": "catastrophic", "pos": "adjective", "level": "C1", "gloss": "causing great damage, destruction, or suffering", "gloss_level": "B2", "meaning_zh": "灾难性的；毁灭性的", "example": "Scientists warn that inaction could have catastrophic results.", "topic": "severity"},
+    {"word": "naturally", "pos": "adverb", "level": "B2", "gloss": "as a normal result, or in a way that is part of nature", "gloss_level": "B1", "meaning_zh": "自然地；天然地；当然", "example": "These chemicals break down naturally in the soil.", "topic": "nature"},
+    {"word": "drastically", "pos": "adverb", "level": "C1", "gloss": "in an extreme way that has a very large effect", "gloss_level": "B2", "meaning_zh": "大幅地；彻底地；激烈地", "example": "The new law drastically reduced the use of plastic bags.", "topic": "degree"},
+    {"word": "globally", "pos": "adverb", "level": "C1", "gloss": "around the whole world, or in a way that involves many countries", "gloss_level": "B2", "meaning_zh": "全球地；在全世界", "example": "Climate change is affecting weather patterns globally.", "topic": "scale"},
+    {"word": "sustainably", "pos": "adverb", "level": "C1", "gloss": "in a way that can continue for a long time without causing harm or using up resources", "gloss_level": "B2", "meaning_zh": "可持续地", "example": "The village now farms sustainably without damaging the forest.", "topic": "sustainability"}
+  ]
+}

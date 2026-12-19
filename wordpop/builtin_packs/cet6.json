@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "cet6",
+  "name": "六级进阶 CET-6",
+  "category": "exam",
+  "description": "大学英语六级常见词：阅读、翻译与写作中的抽象表达；B2–C1，选项释义保持低一级。",
+  "words": [
+    {"word": "priority", "pos": "noun", "level": "B2", "gloss": "something that is more important than other things and should be dealt with first", "gloss_level": "B1", "meaning_zh": "优先事项；优先权", "example": "Safety is our highest priority.", "topic": "importance"},
+    {"word": "tendency", "pos": "noun", "level": "B2", "gloss": "a chance that something will happen, or a way of behaving that is usual for someone", "gloss_level": "B1", "meaning_zh": "倾向；趋势；癖好", "example": "She has a tendency to arrive early.", "topic": "behaviour"},
+    {"word": "dimension", "pos": "noun", "level": "C1", "gloss": "a part or feature of a situation, or a measurement of length, width, or height", "gloss_level": "B2", "meaning_zh": "方面；维度；尺寸", "example": "The problem has an important social dimension.", "topic": "aspect"},
+    {"word": "hypothesis", "pos": "noun", "level": "C1", "gloss": "an idea that is suggested as a possible explanation but has not yet been proved", "gloss_level": "B2", "meaning_zh": "假设；假说", "example": "The data did not support the original hypothesis.", "topic": "research"},
+    {"word": "consensus", "pos": "noun", "level": "C1", "gloss": "an opinion that all or most people in a group agree with", "gloss_level": "B2", "meaning_zh": "共识；一致意见", "example": "After a long discussion, the group reached a consensus.", "topic": "agreement"},
+    {"word": "illustrate", "pos": "verb", "level": "B2", "gloss": "show what something is like by giving examples or pictures", "gloss_level": "B1", "meaning_zh": "说明；阐明；给…加插图", "example": "The speaker used a simple chart to illustrate her point.", "topic": "explanation"},
+    {"word": "imply", "pos": "verb", "level": "B2", "gloss": "suggest that something is true without saying it in a direct way", "gloss_level": "B1", "meaning_zh": "暗示；意味着", "example": "His silence seemed to imply that he disagreed.", "topic": "meaning"},
+    {"word": "justify", "pos": "verb", "level": "B2", "gloss": "give a good reason for something that other people may think is wrong or unnecessary", "gloss_level": "B1", "meaning_zh": "证明…有理；为…辩护", "example": "Nothing can justify treating people so unfairly.", "topic": "argument"},
+    {"word": "pursue", "pos": "verb", "level": "C1", "gloss": "try to achieve something over a long period, or continue with an activity", "gloss_level": "B2", "meaning_zh": "追求；致力于；继续", "example": "She decided to pursue a career in medicine.", "topic": "goals"},
+    {"word": "reinforce", "pos": "verb", "level": "C1", "gloss": "make an idea, feeling, or structure stronger", "gloss_level": "B2", "meaning_zh": "加强；强化；巩固", "example": "The new evidence reinforces the view that exercise helps memory.", "topic": "strengthening"},
+    {"word": "apparent", "pos": "adjective", "level": "B2", "gloss": "easy to see or understand; seeming to be true although perhaps not", "gloss_level": "B1", "meaning_zh": "明显的；表面上的", "example": "It soon became apparent that the plan would not work.", "topic": "clarity"},
+    {"word": "diverse", "pos": "adjective", "level": "B2", "gloss": "including many different types of people or things", "gloss_level": "B1", "meaning_zh": "多样的；多元的", "example": "The city has a diverse population.", "topic": "variety"},
+    {"word": "controversial", "pos": "adjective", "level": "C1", "gloss": "causing a lot of public disagreement or argument", "gloss_level": "B2", "meaning_zh": "有争议的", "example": "The new testing policy is highly controversial.", "topic": "disagreement"},
+    {"word": "inevitable", "pos": "adjective", "level": "C1", "gloss": "certain to happen and impossible to avoid or stop", "gloss_level": "B2", "meaning_zh": "不可避免的；必然发生的", "example": "Some change is inevitable as technology develops.", "topic": "certainty"},
+    {"word": "skeptical", "pos": "adjective", "level": "C1", "gloss": "having doubts about whether something is true or useful", "gloss_level": "B2", "meaning_zh": "怀疑的；持怀疑态度的", "example": "Many scientists remain skeptical about the claim.", "topic": "attitude"},
+    {"word": "sustainable", "pos": "adjective", "level": "C1", "gloss": "able to continue for a long time without causing harm or using up resources", "gloss_level": "B2", "meaning_zh": "可持续的；可长期维持的", "example": "The town is looking for sustainable ways to produce energy.", "topic": "sustainability"},
+    {"word": "hence", "pos": "adverb", "level": "B2", "gloss": "for this reason; as a result of this", "gloss_level": "B1", "meaning_zh": "因此；所以", "example": "The road was closed; hence, we had to take a longer route.", "topic": "reason"},
+    {"word": "moreover", "pos": "adverb", "level": "C1", "gloss": "used to add another point that supports what you have just said", "gloss_level": "B2", "meaning_zh": "此外；而且", "example": "The plan is expensive; moreover, it may not solve the problem.", "topic": "addition"},
+    {"word": "thereby", "pos": "adverb", "level": "C1", "gloss": "as a result of the action just mentioned", "gloss_level": "B2", "meaning_zh": "因此；从而", "example": "The company moved its factory, thereby reducing transport costs.", "topic": "result"},
+    {"word": "likewise", "pos": "adverb", "level": "C1", "gloss": "in the same way as something else just mentioned", "gloss_level": "B2", "meaning_zh": "同样地；类似地", "example": "The first team worked hard, and the second team did likewise.", "topic": "comparison"}
+  ]
+}

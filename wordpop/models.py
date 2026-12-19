@@ -16,6 +16,25 @@ POS_LABELS: Dict[str, str] = {
     "adjective": "形容词",
     "adverb": "副词",
 }
+BUILTIN_PACK_IDS = (
+    "core",
+    "campus",
+    "advanced",
+    "cet4",
+    "cet6",
+    "kaoyan",
+    "business",
+    "tech",
+    "health",
+    "environment",
+)
+PACK_CATEGORIES = ("general", "exam", "domain", "custom")
+CATEGORY_LABELS: Dict[str, str] = {
+    "general": "通用基础",
+    "exam": "考试词汇",
+    "domain": "领域词汇",
+    "custom": "自定义词库",
+}
 _POS_ALIASES = {
     "n": "noun",
     "noun": "noun",
@@ -100,6 +119,7 @@ class WordPack:
     description: str
     words: List[WordEntry]
     builtin: bool = False
+    category: str = "general"
 
     def levels(self) -> List[str]:
         present = {entry.level for entry in self.words}
@@ -164,4 +184,3 @@ def build_word_entry(raw: Any, pack_id: str, pack_name: str, position: int) -> W
         pack_id=pack_id,
         pack_name=pack_name,
     )
-

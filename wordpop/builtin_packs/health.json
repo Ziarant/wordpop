@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "health",
+  "name": "医疗健康",
+  "category": "domain",
+  "description": "就医、健康管理与医学科普阅读常见词；B1–C1，释义只使用更基础的英文。",
+  "words": [
+    {"word": "appointment", "pos": "noun", "level": "B1", "gloss": "a time you have arranged to meet someone or see a doctor", "gloss_level": "A2", "meaning_zh": "预约；约会；任命", "example": "I have an appointment with the dentist at four.", "topic": "healthcare"},
+    {"word": "symptom", "pos": "noun", "level": "B2", "gloss": "a physical sign that shows you may have an illness", "gloss_level": "B1", "meaning_zh": "症状；征兆", "example": "A high temperature can be a symptom of infection.", "topic": "illness"},
+    {"word": "nutrition", "pos": "noun", "level": "B2", "gloss": "the process of getting the right food for health and growth, or the study of this", "gloss_level": "B1", "meaning_zh": "营养；营养学", "example": "Good nutrition is important for growing children.", "topic": "diet"},
+    {"word": "immunity", "pos": "noun", "level": "C1", "gloss": "the ability of the body to protect itself against a disease, or protection from something harmful", "gloss_level": "B2", "meaning_zh": "免疫力；豁免", "example": "Vaccination helps the body build immunity against the virus.", "topic": "immunity"},
+    {"word": "diagnosis", "pos": "noun", "level": "C1", "gloss": "the act of finding out what illness or problem someone has after examining them", "gloss_level": "B2", "meaning_zh": "诊断；判断", "example": "The doctor confirmed the diagnosis after several tests.", "topic": "diagnosis"},
+    {"word": "prevent", "pos": "verb", "level": "B1", "gloss": "stop something from happening, or stop someone from doing something", "gloss_level": "A2", "meaning_zh": "预防；阻止", "example": "Washing your hands can prevent the spread of germs.", "topic": "prevention"},
+    {"word": "recover", "pos": "verb", "level": "B2", "gloss": "become well or strong again after an illness, injury, or difficult period", "gloss_level": "B1", "meaning_zh": "康复；恢复；找回", "example": "She is recovering well after the operation.", "topic": "recovery"},
+    {"word": "prescribe", "pos": "verb", "level": "C1", "gloss": "give someone a medicine or treatment as a doctor, or state officially what must be done", "gloss_level": "B2", "meaning_zh": "开药；开处方；规定", "example": "The doctor prescribed a short course of antibiotics.", "topic": "treatment"},
+    {"word": "diagnose", "pos": "verb", "level": "C1", "gloss": "find out what illness or problem someone has by examining them", "gloss_level": "B2", "meaning_zh": "诊断；判断", "example": "Doctors diagnosed the condition at an early stage.", "topic": "diagnosis"},
+    {"word": "alleviate", "pos": "verb", "level": "C1", "gloss": "make pain, a problem, or a bad feeling less severe", "gloss_level": "B2", "meaning_zh": "缓解；减轻", "example": "The medicine helps alleviate the pain but does not cure the illness.", "topic": "relief"},
+    {"word": "mental", "pos": "adjective", "level": "B1", "gloss": "about the mind and the way people think and feel", "gloss_level": "A2", "meaning_zh": "心理的；精神的；智力的", "example": "Regular exercise is good for both physical and mental health.", "topic": "mind"},
+    {"word": "nutritious", "pos": "adjective", "level": "B2", "gloss": "containing a lot of the things your body needs to stay healthy", "gloss_level": "B1", "meaning_zh": "有营养的", "example": "Beans are cheap and nutritious.", "topic": "food"},
+    {"word": "severe", "pos": "adjective", "level": "B2", "gloss": "very serious, bad, or painful", "gloss_level": "B1", "meaning_zh": "严重的；严厉的；剧烈的", "example": "The patient was treated for a severe head injury.", "topic": "intensity"},
+    {"word": "allergic", "pos": "adjective", "level": "B2", "gloss": "becoming ill or having a bad reaction after eating or touching something", "gloss_level": "B1", "meaning_zh": "过敏的；对…极反感的", "example": "He is allergic to peanuts.", "topic": "allergy"},
+    {"word": "chronic", "pos": "adjective", "level": "C1", "gloss": "continuing for a long time, especially of an illness or problem that is difficult to cure", "gloss_level": "B2", "meaning_zh": "慢性的；长期的；严重的", "example": "She has suffered from chronic back pain for years.", "topic": "duration"},
+    {"word": "immune", "pos": "adjective", "level": "C1", "gloss": "protected against a disease, or not affected by something harmful", "gloss_level": "B2", "meaning_zh": "免疫的；不受影响的", "example": "Most adults are immune to this childhood disease.", "topic": "immunity"},
+    {"word": "daily", "pos": "adverb", "level": "B1", "gloss": "every day, or once a day", "gloss_level": "A1", "meaning_zh": "每天；每日", "example": "Take the medicine daily after meals.", "topic": "frequency"},
+    {"word": "physically", "pos": "adverb", "level": "B2", "gloss": "in relation to the body, or in a way that can be seen or touched", "gloss_level": "B1", "meaning_zh": "身体上；物理上；实际上", "example": "The job is physically demanding.", "topic": "body"},
+    {"word": "moderately", "pos": "adverb", "level": "C1", "gloss": "in a way that is neither very large nor very small, or not extreme", "gloss_level": "B2", "meaning_zh": "适度地；中等地", "example": "She exercises moderately three times a week.", "topic": "degree"},
+    {"word": "severely", "pos": "adverb", "level": "C1", "gloss": "in a very bad, serious, or extreme way", "gloss_level": "B2", "meaning_zh": "严重地；严厉地", "example": "The storm severely damaged several homes.", "topic": "intensity"}
+  ]
+}

@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from .models import TARGET_LEVELS
+from .models import BUILTIN_PACK_IDS, TARGET_LEVELS
 from .paths import settings_file
 
 
@@ -19,7 +19,7 @@ POPUP_POSITIONS = ("bottom_right", "center")
 @dataclass
 class Settings:
     enabled_packs: List[str] = field(
-        default_factory=lambda: ["core", "campus", "advanced"]
+        default_factory=lambda: list(BUILTIN_PACK_IDS)
     )
     custom_packs: List[Dict[str, str]] = field(default_factory=list)
     levels: List[str] = field(default_factory=lambda: list(TARGET_LEVELS))
@@ -128,4 +128,3 @@ def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
         encoding="utf-8",
     )
     os.replace(str(temp), str(target))
-
