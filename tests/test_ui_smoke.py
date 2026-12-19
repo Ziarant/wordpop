@@ -56,6 +56,7 @@ class WindowsUiSmokeTests(unittest.TestCase):
                 first_popup._choose(question.correct_index)
                 self._pump(root, 0.2)
                 self.assertTrue(first_popup.answered)
+                self.assertEqual(str(first_popup.known_btn["state"]), "disabled")
                 self.assertEqual(app.session["answered"], 1)
                 self.assertEqual(app.session["correct"], 1)
                 progress = app.storage.get_progress(question.entry.key)
@@ -133,7 +134,125 @@ class WindowsUiSmokeTests(unittest.TestCase):
                 if not app._closing:
                     app.quit()
 
+    def test_mark_known_memory_tab_and_pack_presets(self) -> None:
+        with tempfile.TemporaryDirectory() as home, patch.dict(
+            os.environ, {"WORDPOP_HOME": home, "APPDATA": home}
+        ):
+            try:
+                import tkinter as tk
+
+                root = tk.Tk()
+            except Exception as exc:  # pragma: no cover - depends on CI desktop
+                self.skipTest(f"Tk is not available in this environment: {exc}")
+
+            from wordpop.app import WordPopApp
+
+            app = WordPopApp(root, initial_action="manual", enable_tray=False)
+            try:
+                app.settings.sound_enabled = False
+                app.start_session(force=True, manual=True)
+                self._pump(root, 0.35)
+                popup = app.popup
+                self.assertIsNotNone(popup)
+                word_key = popup.entry.key
+                popup._mark_known()
+                self._pump(root, 0.25)
+                self.assertTrue(popup.marked_known)
+                self.assertTrue(popup.answered)
+                self.assertEqual(app.session["known"], 1)
+                self.assertEqual(app.session["answered"], 1)
+                record = app.storage.get_progress(word_key)
+                self.assertIsNotNone(record)
+                self.assertTrue(record.known)
+                self.assertEqual(record.box, 4)
+                self.assertEqual(record.times_seen, 0)
+
+                popup._next()
+                self._pump(root, 0.15)
+                guard = 0
+                while app.popup is not None and hasattr(app.popup, "question"):
+                    current = app.popup
+                    if not current.answered:
+                        current._choose(current.question.correct_index)
+                        self._pump(root, 0.04)
+                    current._next()
+                    self._pump(root, 0.05)
+                    guard += 1
+                    self.assertLess(guard, 20)
+                self._pump(root, 0.25)
+                summary = app.popup
+                self.assertEqual(type(summary).__name__, "SummaryPopup")
+                self.assertEqual(summary.correct, 4)
+                self.assertEqual(summary.known, 1)
+                self.assertEqual(summary.total, 5)
+                self.assertEqual(summary.graded, 4)
+
+                app._summary_done()
+                self._pump(root, 0.05)
+                app.open_settings()
+                self._pump(root, 0.45)
+                window = app.settings_window
+                self.assertIsNotNone(window)
+                self.assertEqual(len(window.memory_row_keys), 252)
+                window.notebook.select(window.tab_memory)
+                self._pump(root, 0.3)
+                self.assertEqual(window.memory_values["known"].cget("text"), "1")
+
+                self.assertIn(word_key, window.memory_row_keys)
+                index = window.memory_row_keys.index(word_key)
+                window.memory_listbox.selection_clear(0, tk.END)
+                window.memory_listbox.selection_set(index)
+                window._on_memory_select()
+                self._pump(root, 0.2)
+                self.assertEqual(window.memory_word_label.cget("text"), word_key)
+                self.assertEqual(window.memory_status_label.cget("text"), "熟词")
+                button_texts = [
+                    child.cget("text")
+                    for child in window.memory_action_holder.winfo_children()
+                ]
+                self.assertIn("移回学习", button_texts)
+                self.assertGreater(len(window.memory_curve_canvas.find_all()), 5)
+
+                window._toggle_memory_known()
+                self._pump(root, 0.2)
+                restored = app.storage.get_progress(word_key)
+                self.assertFalse(restored.known)
+                self.assertEqual(restored.box, 1)
+                self.assertEqual(window.memory_status_label.cget("text"), "待复习")
+                self.assertEqual(window.memory_values["known"].cget("text"), "0")
+
+                window.memory_search_var.set("abandon")
+                window._on_memory_filter_change()
+                self._pump(root, 0.1)
+                self.assertEqual(window.memory_row_keys, ["abandon"])
+                window.memory_search_var.set("")
+                window.memory_filter_var.set("熟词")
+                window._on_memory_filter_change()
+                self._pump(root, 0.1)
+                self.assertEqual(window.memory_row_keys, [])
+                self.assertEqual(window.memory_word_label.cget("text"), "没有符合条件的词")
+                window.memory_filter_var.set("全部词汇")
+                window._on_memory_filter_change()
+                self._pump(root, 0.1)
+                self.assertEqual(len(window.memory_row_keys), 252)
+
+                window.notebook.select(window.tab_packs)
+                window._apply_pack_preset(("cet4",))
+                self._pump(root, 0.15)
+                self.assertEqual(window.draft.enabled_packs, ["cet4"])
+                self.assertIn("20 词", window.pool_count_label.cget("text"))
+                window._apply_pack_preset(("cet4", "cet6", "kaoyan"))
+                self._pump(root, 0.15)
+                self.assertEqual(
+                    window.draft.enabled_packs, ["cet4", "cet6", "kaoyan"]
+                )
+                self.assertIn("60 词", window.pool_count_label.cget("text"))
+                window.cancel()
+                self._pump(root, 0.2)
+            finally:
+                if not app._closing:
+                    app.quit()
+
 
 if __name__ == "__main__":
     unittest.main()
-

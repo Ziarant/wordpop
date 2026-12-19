@@ -40,15 +40,54 @@ class BuiltinPackTests(unittest.TestCase):
         cls.packs = load_builtin_packs()
         cls.entries = [entry for pack in cls.packs for entry in pack.words]
 
-    def test_three_builtin_packs(self) -> None:
-        self.assertEqual([pack.id for pack in self.packs], ["core", "campus", "advanced"])
-        self.assertEqual([len(pack.words) for pack in self.packs], [40, 36, 36])
-        self.assertEqual(len(self.entries), 112)
+    def test_builtin_packs(self) -> None:
+        self.assertEqual(
+            [pack.id for pack in self.packs],
+            [
+                "core",
+                "campus",
+                "advanced",
+                "cet4",
+                "cet6",
+                "kaoyan",
+                "business",
+                "tech",
+                "health",
+                "environment",
+            ],
+        )
+        self.assertEqual([len(pack.words) for pack in self.packs], [40, 36, 36] + [20] * 7)
+        self.assertEqual(len(self.entries), 252)
         self.assertTrue(all(pack.builtin for pack in self.packs))
-        self.assertEqual([p.name for p in self.packs], ["核心高频", "校园进阶", "高阶表达"])
+        self.assertEqual(
+            [p.name for p in self.packs],
+            [
+                "核心高频",
+                "校园进阶",
+                "高阶表达",
+                "四级核心 CET-4",
+                "六级进阶 CET-6",
+                "考研英语",
+                "商务职场",
+                "科技互联网",
+                "医疗健康",
+                "环境与能源",
+            ],
+        )
+        self.assertEqual(
+            [p.category for p in self.packs],
+            ["general"] * 3 + ["exam"] * 3 + ["domain"] * 4,
+        )
         self.assertEqual(self.packs[0].level_counts(), {"A2": 19, "B1": 21})
         self.assertEqual(self.packs[1].level_counts(), {"B1": 14, "B2": 22})
         self.assertEqual(self.packs[2].level_counts(), {"B2": 9, "C1": 21, "C2": 6})
+        self.assertEqual(self.packs[3].level_counts(), {"B1": 12, "B2": 8})
+        self.assertEqual(self.packs[4].level_counts(), {"B2": 8, "C1": 12})
+        self.assertEqual(self.packs[5].level_counts(), {"B2": 5, "C1": 11, "C2": 4})
+        self.assertEqual(self.packs[6].level_counts(), {"B1": 4, "B2": 10, "C1": 6})
+        self.assertEqual(self.packs[7].level_counts(), {"B2": 10, "C1": 10})
+        self.assertEqual(self.packs[8].level_counts(), {"B1": 4, "B2": 7, "C1": 9})
+        self.assertEqual(self.packs[9].level_counts(), {"B2": 8, "C1": 12})
 
     def test_every_gloss_is_at_least_one_level_lower(self) -> None:
         for entry in self.entries:
@@ -57,8 +96,8 @@ class BuiltinPackTests(unittest.TestCase):
                 self.assertGreaterEqual(CEFR_ORDER[entry.level], CEFR_ORDER["A2"])
 
     def test_entries_are_complete_and_unique(self) -> None:
-        self.assertEqual(len({entry.key for entry in self.entries}), 112)
-        self.assertEqual(len({entry.gloss.lower() for entry in self.entries}), 112)
+        self.assertEqual(len({entry.key for entry in self.entries}), 252)
+        self.assertEqual(len({entry.gloss.lower() for entry in self.entries}), 252)
         for entry in self.entries:
             with self.subTest(word=entry.word):
                 self.assertTrue(entry.word.isascii())
@@ -84,6 +123,7 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(pack.name, "旅行补充词")
         self.assertEqual(len(pack.words), 5)
         self.assertFalse(pack.builtin)
+        self.assertEqual(pack.category, "custom")
         self.assertTrue(pack.id.startswith("custom-"))
         self.assertEqual(len(pack.id), 7 + len("pack") + 1 + 8)  # slug fallback + hash
         self.assertEqual(read_custom_pack(ROOT / "examples" / "custom-pack.json").id, pack.id)
@@ -186,11 +226,13 @@ class ImportTests(unittest.TestCase):
             self.assertEqual(packs[-1].id, pack.id)
             self.assertEqual(packs[-1].name, "旅行补充词")
             self.assertEqual(len(packs[-1].words), 5)
+            self.assertEqual(packs[-1].category, "custom")
             self.assertTrue(delete_custom_pack_file(saved.name))
             self.assertFalse(saved.exists())
             packs, warnings = load_all_packs(settings)
             self.assertTrue(any("旅行补充词" in warning for warning in warnings))
-            self.assertEqual([p.id for p in packs], ["core", "campus", "advanced"])
+            self.assertEqual(len(packs), 10)
+            self.assertNotIn(pack.id, [p.id for p in packs])
 
     def test_delete_cannot_escape_pack_directory(self) -> None:
         with self.assertRaises(PackValidationError):

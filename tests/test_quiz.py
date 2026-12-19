@@ -16,11 +16,11 @@ class QuizTests(unittest.TestCase):
         cls.full_pool = build_pool(cls.packs, cls.all_levels)
 
     def test_level_filter_counts(self) -> None:
-        expected = {"A2": 19, "B1": 35, "B2": 31, "C1": 21, "C2": 6}
+        expected = {"A2": 19, "B1": 55, "B2": 87, "C1": 81, "C2": 10}
         for level, count in expected.items():
             with self.subTest(level=level):
                 self.assertEqual(len(build_pool(self.packs, [level])), count)
-        self.assertEqual(len(self.full_pool), 112)
+        self.assertEqual(len(self.full_pool), 252)
         self.assertEqual(build_pool(self.packs, []), [])
 
     def test_pool_deduplicates_words_across_packs(self) -> None:
@@ -101,6 +101,32 @@ class QuizTests(unittest.TestCase):
         self.assertEqual(question.correct_option, entries[0].gloss)
         with self.assertRaises(QuizUnavailable):
             make_question(entries[0], entries[:3], random.Random(4))
+
+    def test_single_pack_targets_keep_quality_with_the_full_support_pool(self) -> None:
+        """Selecting only CET-4 or one domain still gets high-quality distractors."""
+
+        glossary = {entry.gloss: entry for entry in self.full_pool}
+        for pack in self.packs:
+            target_pool = build_pool([pack], self.all_levels)
+            for entry in target_pool:
+                for seed in range(3):
+                    with self.subTest(pack=pack.id, word=entry.word, seed=seed):
+                        question = make_question(entry, self.full_pool, random.Random(seed))
+                        self.assertEqual(question.options[question.correct_index], entry.gloss)
+                        distractors = [
+                            glossary[option]
+                            for option in question.options
+                            if option != entry.gloss
+                        ]
+                        self.assertEqual(len(distractors), 3)
+                        for distractor in distractors:
+                            self.assertEqual(distractor.pos, entry.pos)
+                            self.assertNotEqual(distractor.topic, entry.topic)
+                            self.assertLess(
+                                CEFR_ORDER[distractor.gloss_level],
+                                CEFR_ORDER[entry.level],
+                            )
+                        self.assertEqual(len({d.topic for d in distractors}), 3)
 
     def test_entry_not_in_pool_is_rejected(self) -> None:
         outsider = WordEntry("outside", "noun", "B2", "a word that is not in the pool", "B1", "", "", "other", "custom", "Tiny")

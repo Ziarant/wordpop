@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from wordpop.config import Settings, default_settings, load_settings, save_settings
-from wordpop.models import TARGET_LEVELS
+from wordpop.models import BUILTIN_PACK_IDS, TARGET_LEVELS
 
 
 class SettingsTests(unittest.TestCase):
@@ -16,7 +16,8 @@ class SettingsTests(unittest.TestCase):
         settings = default_settings()
         self.assertEqual(settings.validate(), [])
         self.assertEqual(settings.levels, list(TARGET_LEVELS))
-        self.assertEqual(settings.enabled_packs, ["core", "campus", "advanced"])
+        self.assertEqual(settings.enabled_packs, list(BUILTIN_PACK_IDS))
+        self.assertEqual(len(settings.enabled_packs), 10)
         self.assertEqual(settings.session_size, 5)
 
     def test_validation_reports_bad_values(self) -> None:
@@ -84,4 +85,3 @@ class SettingsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
