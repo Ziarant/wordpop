@@ -36,6 +36,7 @@ def main() -> int:
     import tkinter as tk
 
     from wordpop.app import WordPopApp
+    from wordpop.storage import half_life_days
 
     OUT.mkdir(parents=True, exist_ok=True)
     root = tk.Tk()
@@ -73,17 +74,49 @@ def main() -> int:
         pump(0.4)
         grab(app.popup.win, "quiz-summary.png")
         app._summary_done()
-        pump(0.1)
+        pump(0.04)
+
+        # A second (partial) session demonstrates the one-click "known word"
+        # action; it is closed early so the settings screenshots also show a
+        # mix of learning and known words.
+        app.start_session(force=True, manual=True)
+        pump(0.4)
+        app.popup._mark_known()
+        pump(0.3)
+        grab(app.popup.win, "quiz-known.png")
+        app.popup.close()
+        pump(0.12)
         app.open_settings()
-        pump(0.55)
+        pump(0.6)
         settings_window = app.settings_window
         grab(settings_window.win, "settings-packs.png")
-        settings_window.notebook.select(settings_window.tab_schedule)
-        pump(0.3)
-        grab(settings_window.win, "settings-schedule.png")
         settings_window.notebook.select(settings_window.tab_stats)
         pump(0.3)
         grab(settings_window.win, "settings-stats.png")
+        settings_window.notebook.select(settings_window.tab_schedule)
+        pump(0.3)
+        grab(settings_window.win, "settings-schedule.png")
+        settings_window.notebook.select(settings_window.tab_memory)
+        pump(0.35)
+        progress = app.storage.all_progress()
+        best_key = None
+        best_half_life = -1.0
+        for key in settings_window.memory_row_keys:
+            item = progress.get(key)
+            if item is None or item.known:
+                continue
+            value = half_life_days(item)
+            if value > best_half_life:
+                best_key, best_half_life = key, value
+        if best_key in settings_window.memory_row_keys:
+            index = settings_window.memory_row_keys.index(best_key)
+            settings_window.memory_listbox.selection_clear(0, tk.END)
+            settings_window.memory_listbox.selection_set(index)
+            settings_window.memory_listbox.activate(index)
+            settings_window.memory_listbox.see(index)
+            settings_window._on_memory_select()
+            pump(0.25)
+        grab(settings_window.win, "settings-memory.png")
     finally:
         if not app._closing:
             app.quit()
@@ -93,4 +126,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

@@ -12,7 +12,9 @@ env/
 # Build outputs (released as assets, never committed)
 build/
 dist/
+dist-*/
 *.spec
+*.spec.bak
 
 # Local WordPop data
 data/
@@ -40,4 +42,3 @@ secrets/
 .vscode/
 Thumbs.db
 .DS_Store
-
